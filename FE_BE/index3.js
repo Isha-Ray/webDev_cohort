@@ -1,7 +1,7 @@
 const express = require("express");
 const jwt = require("jsonwebtoken");
 
-const JWT_SECRET = "randomishailoveyou";
+const JWT_SECRET = "ishailoveyou";
 
 const app = express();
 app.use(express.json());
@@ -13,6 +13,11 @@ function logger(req, res, next) {
     next();
 }
 
+// localhost:3000
+
+app.get("/", function(req, res) {
+    res.send(__dirname +"/public/index.html");
+})
 
 
 app.post("/signup",logger, function(req, res) {
@@ -51,7 +56,7 @@ app.post("/signin",logger, function(req, res) {
         return
     } else {
         const token = jwt.sign({
-            username: "isha"
+            username: foundUser.username
         }, JWT_SECRET);
 
         res.header("jwt", token);
@@ -108,4 +113,8 @@ app.get("/me",logger, auth, function(req, res) {
 // })
 
  
-app.listen(3000);
+// app.listen(3000);
+
+app.listen(3000, function() {
+    console.log("Server running on port 3000");
+});

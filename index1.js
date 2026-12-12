@@ -28,6 +28,8 @@ app.get("/", function(req, res){
     })
 })
 
+
+
 app.post("/", function(req, res){
     // const n = req.query.n;
     // console.log(req.body); //undefined
